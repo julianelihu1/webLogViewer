@@ -1,0 +1,7 @@
+10.0.152.31:42398 Tue Jun 03 07:46:49 2025 03-Jun-25 07:46:42 cdesk10.nsls2.bnl.local santiagoa INJ-BI{}Eff:LTBAlrmCountReset.PROC new=0 old=0
+10.0.152.64:36108 Tue Jun 03 09:38:25 2025 03-Jun-25 09:38:17 cdesk10.nsls2.bnl.local weiner LN-RF:PB{Cav}Drv:PhaCtrl-SP new=-68 old=-68 min=-69 max=-68
+10.0.152.184:40394 Tue Jun 03 09:38:37 2025 03-Jun-25 09:38:29 cdesk10.nsls2.bnl.local weiner LN-RF{PDU:LRFCAB06}Cmd:Outlet1-Sel new=1 old=0
+10.0.152.184:40394 Tue Jun 03 09:38:52 2025 03-Jun-25 09:38:45 cdesk10.nsls2.bnl.local weiner LN-RF{PDU:LRFCAB06}Cmd:Outlet1-Sel new=0 old=1
+10.0.152.64:36108 Tue Jun 03 09:39:05 2025 03-Jun-25 09:38:59 cdesk10.nsls2.bnl.local weiner LN-RF:PB{Cav}Rst-Cmd new=1 old=1
+10.0.152.64:36108 Tue Jun 03 09:39:20 2025 03-Jun-25 09:39:11 cdesk10.nsls2.bnl.local weiner LN-RF:PB{Cav}T:Warn-SP new=65 old=65 min=64 max=65
+10.0.153.242:48602 Tue Jun 03 13:09:19 2025 03-Jun-25 13:09:10 rfdesk6.nsls2.bnl.local bholub SR-RF{Xmtr:A0}State:Target-Sel new=2 old=2 min=2 max=2

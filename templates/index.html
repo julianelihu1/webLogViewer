@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Data Viewer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tablesorter/2.31.3/css/theme.default.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Log Data Viewer</h1>
+        
+        {% if logs %}
+            <h3>Log Entries</h3>
+            <table id="logTable" class="tablesorter">
+                <thead>
+                    <tr>
+                        <th>IP</th>
+                        <th>Port</th>
+                        <th>Timestamp</th>
+                        <th>Date</th>
+                        <th>Host</th>
+                        <th>User</th>
+                        <th>Device</th>
+                        <th>Command</th>
+                        <th>New</th>
+                        <th>Old</th>
+                        <th>Min</th>
+                        <th>Max</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.ip }}</td>
+                        <td>{{ log.port }}</td>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.date }}</td>
+                        <td>{{ log.host }}</td>
+                        <td>{{ log.user }}</td>
+                        <td>{{ log.device }}</td>
+                        <td>{{ log.command }}</td>
+                        <td>{{ log.new_value }}</td>
+                        <td>{{ log.old_value }}</td>
+                        <td>{{ log.min_value if log.min_value else 'N/A' }}</td>
+                        <td>{{ log.max_value if log.max_value else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No Logs to Display</p>
+        {% endif %}
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesorter/2.31.3/js/jquery.tablesorter.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize the tablesorter on the table with id 'logTable'
+            $("#logTable").tablesorter({
+                // This will allow sorting by all columns
+                sortList: [[0, 0]] // Default sort (optional)
+            });
+        });
+    </script>
+</body>
+</html>
